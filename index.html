@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Recarga en ruta</title>
+<meta name="theme-color" content="#12332e">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono.svg"><link rel="apple-touch-icon" href="icono-192.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css"><link rel="stylesheet" href="app.css">
+</head><body>
+<div id="mapa" aria-label="Mapa"></div>
+<main id="panel">
+ <nav role="tablist">
+  <button role="tab" data-tab="viaje" aria-selected="true">Viaje</button>
+  <button role="tab" data-tab="lista" aria-selected="false">Cargadores</button>
+  <button role="tab" data-tab="ajustes" aria-selected="false">Ajustes</button>
+ </nav>
+ <p id="aviso" role="status" hidden></p>
+ <section id="t-viaje">
+  <form id="f-viaje">
+   <label for="origen">Desde</label>
+   <div class="fila"><input id="origen" autocomplete="off" placeholder="Ciudad o dirección"><button type="button" id="gps" class="sec">Mi ubicación</button></div>
+   <label for="destino">Hasta</label>
+   <input id="destino" autocomplete="off" placeholder="Ciudad o dirección">
+   <label for="soc">Batería ahora (%)</label>
+   <input id="soc" type="number" inputmode="decimal" min="1" max="100" step="0.5" data-p="socInicial">
+   <label for="llegada">Llegar a destino con al menos</label>
+   <div class="fila"><input id="llegada" type="number" inputmode="numeric" min="0" step="1" required><select id="llegadaUnidad" aria-label="Unidad de la batería al llegar"></select></div>
+   <p id="equivale" class="nota"></p>
+   <div id="prioridad"></div>
+   <button class="pri" id="calcular">Calcular paradas</button>
+  </form>
+  <div id="resultado"></div>
+ </section>
+ <section id="t-lista" hidden>
+  <div class="rejilla" id="filtros"></div>
+  <div id="ordenar"></div>
+  <p id="cuenta" class="nota"></p><ul id="cargadores"></ul>
+ </section>
+ <section id="t-ajustes" hidden></section>
+</main>
+<script src="vendor/leaflet/leaflet.js"></script><script src="planificador.js"></script><script src="costes.js"></script><script src="app.js"></script>
+</body></html>

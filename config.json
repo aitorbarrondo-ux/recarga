@@ -1,0 +1,644 @@
+{
+ "vehiculos": [
+  {
+   "id": "myp-2022",
+   "nombre": "Model Y Performance (2022 a principios de 2025)",
+   "bateriaUtilKwh": 75,
+   "fuente": "Batería: ev-database.org. Curva: evkx.net",
+   "curva": [
+    [
+     0,
+     108
+    ],
+    [
+     5,
+     108
+    ],
+    [
+     10,
+     250
+    ],
+    [
+     15,
+     200
+    ],
+    [
+     20,
+     183
+    ],
+    [
+     25,
+     167
+    ],
+    [
+     30,
+     154
+    ],
+    [
+     35,
+     139
+    ],
+    [
+     40,
+     128
+    ],
+    [
+     45,
+     117
+    ],
+    [
+     50,
+     105
+    ],
+    [
+     55,
+     94
+    ],
+    [
+     60,
+     84
+    ],
+    [
+     65,
+     76
+    ],
+    [
+     70,
+     71
+    ],
+    [
+     75,
+     65
+    ],
+    [
+     80,
+     60
+    ],
+    [
+     85,
+     48
+    ],
+    [
+     90,
+     39
+    ],
+    [
+     95,
+     30
+    ],
+    [
+     99,
+     18
+    ],
+    [
+     100,
+     18
+    ]
+   ]
+  },
+  {
+   "id": "myp-2025",
+   "nombre": "Model Y Performance (Juniper, desde agosto de 2025)",
+   "bateriaUtilKwh": 79,
+   "fuente": "Batería: ev-database.org. Curva: evkx.net",
+   "curva": [
+    [
+     0,
+     108
+    ],
+    [
+     5,
+     108
+    ],
+    [
+     10,
+     227
+    ],
+    [
+     15,
+     225
+    ],
+    [
+     20,
+     201
+    ],
+    [
+     25,
+     181
+    ],
+    [
+     30,
+     173
+    ],
+    [
+     35,
+     148
+    ],
+    [
+     40,
+     125
+    ],
+    [
+     45,
+     110
+    ],
+    [
+     50,
+     101
+    ],
+    [
+     55,
+     92
+    ],
+    [
+     60,
+     81
+    ],
+    [
+     65,
+     79
+    ],
+    [
+     70,
+     64
+    ],
+    [
+     75,
+     55
+    ],
+    [
+     80,
+     50
+    ],
+    [
+     85,
+     44
+    ],
+    [
+     90,
+     38
+    ],
+    [
+     95,
+     28
+    ],
+    [
+     99,
+     13
+    ],
+    [
+     100,
+     13
+    ]
+   ]
+  }
+ ],
+ "porDefecto": {
+  "vehiculo": "myp-2025",
+  "bateriaUtilKwh": 79,
+  "consumo": 20,
+  "margenPct": 10,
+  "socInicial": 90,
+  "socMinParada": 10,
+  "socMaxCarga": 80,
+  "minutosPorParada": 5,
+  "minutosPreferencia": 2,
+  "conector": "CCS2",
+  "potenciaMin": 100,
+  "distanciaMax": 3,
+  "puntosMin": 1,
+  "radioServicios": 500,
+  "envioTesla": "enlace",
+  "llegadaValor": 15,
+  "llegadaUnidad": "pct",
+  "orden": "km",
+  "minutosPorEuro": 2
+ },
+ "opciones": {
+  "conector": [
+   [
+    "CCS2",
+    "CCS (carga rápida)"
+   ],
+   [
+    "T2",
+    "Tipo 2 (carga lenta)"
+   ]
+  ],
+  "potenciaMin": [
+   0,
+   22,
+   50,
+   100,
+   150,
+   200,
+   250,
+   350
+  ],
+  "distanciaMax": [
+   1,
+   2,
+   3,
+   5,
+   10,
+   20
+  ],
+  "puntosMin": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "radioServicios": [
+   250,
+   500,
+   1000
+  ],
+  "envioTesla": [
+   [
+    "enlace",
+    "Enlace de Google Maps"
+   ],
+   [
+    "direccion",
+    "Dirección escrita"
+   ],
+   [
+    "coordenadas",
+    "Coordenadas"
+   ]
+  ],
+  "llegadaUnidad": [
+   [
+    "pct",
+    "% de batería"
+   ],
+   [
+    "km",
+    "km de autonomía"
+   ]
+  ],
+  "orden": [
+   [
+    "km",
+    "Orden de paso"
+   ],
+   [
+    "precio",
+    "Precio por kWh"
+   ],
+   [
+    "coste",
+    "Coste de la recarga"
+   ],
+   [
+    "tiempo",
+    "Tiempo de carga"
+   ],
+   [
+    "potencia",
+    "Potencia"
+   ]
+  ],
+  "minutosPorEuro": [
+   [
+    0,
+    "Lo más rápido"
+   ],
+   [
+    1,
+    "Hasta 1 min más por euro ahorrado"
+   ],
+   [
+    2,
+    "Hasta 2 min más por euro ahorrado"
+   ],
+   [
+    3,
+    "Hasta 3 min más por euro ahorrado"
+   ],
+   [
+    5,
+    "Hasta 5 min más por euro ahorrado"
+   ],
+   [
+    10,
+    "Hasta 10 min más por euro ahorrado"
+   ]
+  ]
+ },
+ "redes": [
+  {
+   "id": "tesla",
+   "nombre": "Tesla",
+   "patron": "tesla",
+   "nivel": "preferida",
+   "referencia": [
+    [
+     0,
+     0.34
+    ]
+   ],
+   "usarReferencia": true,
+   "notaReferencia": "media para dueños de Tesla"
+  },
+  {
+   "id": "iberdrola",
+   "nombre": "Iberdrola",
+   "patron": "iberdrola",
+   "nivel": "preferida",
+   "referencia": [
+    [
+     0,
+     0.45
+    ],
+    [
+     51,
+     0.54
+    ],
+    [
+     221,
+     0.67
+    ]
+   ]
+  },
+  {
+   "id": "repsol",
+   "nombre": "Repsol",
+   "patron": "repsol",
+   "nivel": "preferida",
+   "referencia": [
+    [
+     0,
+     0.48
+    ],
+    [
+     150,
+     0.56
+    ]
+   ]
+  },
+  {
+   "id": "zunder",
+   "nombre": "Zunder",
+   "patron": "zunder|easycharg",
+   "nivel": "neutra",
+   "referencia": [
+    [
+     0,
+     0.69
+    ]
+   ]
+  },
+  {
+   "id": "endesa",
+   "nombre": "Endesa X",
+   "patron": "endesa",
+   "nivel": "neutra",
+   "referencia": [
+    [
+     0,
+     0.45
+    ]
+   ]
+  },
+  {
+   "id": "ionity",
+   "nombre": "Ionity",
+   "patron": "ionity",
+   "nivel": "neutra",
+   "referencia": [
+    [
+     0,
+     0.66
+    ]
+   ]
+  },
+  {
+   "id": "moeve",
+   "nombre": "Moeve / Cepsa",
+   "patron": "moeve|cepsa",
+   "nivel": "neutra",
+   "referencia": [
+    [
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "wenea",
+   "nombre": "Wenea",
+   "patron": "wenea",
+   "nivel": "neutra",
+   "referencia": [
+    [
+     0,
+     0.49
+    ]
+   ]
+  },
+  {
+   "id": "acciona",
+   "nombre": "Acciona",
+   "patron": "acciona",
+   "nivel": "neutra",
+   "referencia": [
+    [
+     0,
+     0.35
+    ],
+    [
+     23,
+     0.55
+    ]
+   ]
+  },
+  {
+   "id": "edp",
+   "nombre": "EDP",
+   "patron": "\\bedp\\b",
+   "nivel": "neutra"
+  },
+  {
+   "id": "total",
+   "nombre": "TotalEnergies",
+   "patron": "totalenergies",
+   "nivel": "neutra"
+  },
+  {
+   "id": "galp",
+   "nombre": "Galp",
+   "patron": "\\bgalp\\b",
+   "nivel": "neutra"
+  },
+  {
+   "id": "atlante",
+   "nombre": "Atlante",
+   "patron": "atlante",
+   "nivel": "neutra"
+  },
+  {
+   "id": "allego",
+   "nombre": "Allego",
+   "patron": "allego",
+   "nivel": "neutra"
+  },
+  {
+   "id": "otras",
+   "nombre": "Resto de redes",
+   "patron": "",
+   "nivel": "neutra"
+  }
+ ],
+ "motor": {
+  "kmVerificacion": 10,
+  "maxVerificaciones": 14,
+  "velocidadDesvioKmh": 60,
+  "kmTramo": 5,
+  "candidatosPorTramo": 4,
+  "diasAvisoDatos": 3,
+  "diasCacheServicios": 30,
+  "eficienciaCarga": 0.93,
+  "kmAlternativas": 25,
+  "maxAlternativas": 5
+ },
+ "servicios": {
+  "rutas": "https://routing.openstreetmap.de/routed-car/route/v1/driving/",
+  "lugares": "https://nominatim.openstreetmap.org/search",
+  "mapa": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "pausaMs": 1100,
+  "entorno": [
+   "https://overpass-api.de/api/interpreter",
+   "https://overpass.private.coffee/api/interpreter"
+  ]
+ },
+ "categorias": [
+  {
+   "id": "comer",
+   "nombre": "Comer y café",
+   "icono": "🍽️",
+   "osm": {
+    "amenity": "restaurant|cafe|fast_food|bar|food_court"
+   }
+  },
+  {
+   "id": "banos",
+   "nombre": "Baños públicos",
+   "icono": "🚻",
+   "osm": {
+    "amenity": "toilets"
+   }
+  },
+  {
+   "id": "tienda",
+   "nombre": "Súper y tiendas",
+   "icono": "🛒",
+   "osm": {
+    "shop": "supermarket|convenience|mall|bakery"
+   }
+  },
+  {
+   "id": "ninos",
+   "nombre": "Parque infantil",
+   "icono": "🛝",
+   "osm": {
+    "leisure": "playground"
+   }
+  },
+  {
+   "id": "hotel",
+   "nombre": "Hotel",
+   "icono": "🛏️",
+   "osm": {
+    "tourism": "hotel|motel|hostel"
+   }
+  },
+  {
+   "id": "farmacia",
+   "nombre": "Farmacia",
+   "icono": "💊",
+   "osm": {
+    "amenity": "pharmacy"
+   }
+  },
+  {
+   "id": "cajero",
+   "nombre": "Cajero",
+   "icono": "💶",
+   "osm": {
+    "amenity": "atm"
+   }
+  }
+ ],
+ "serviciosDeclarados": {
+  "cafe": "Cafetería",
+  "restaurant": "Restaurante",
+  "toilet": "Baños",
+  "toilets": "Baños",
+  "shop": "Tienda",
+  "shower": "Duchas",
+  "hotel": "Hotel",
+  "playground": "Parque infantil",
+  "internetWireless": "Wifi",
+  "wifi": "Wifi",
+  "picnicFacilities": "Zona de pícnic",
+  "kiosk": "Quiosco",
+  "foodShopping": "Alimentación",
+  "cashMachine": "Cajero",
+  "HOTEL": "Hotel",
+  "RESTAURANT": "Restaurante",
+  "CAFE": "Cafetería",
+  "MALL": "Centro comercial",
+  "SUPERMARKET": "Supermercado",
+  "SPORT": "Deporte",
+  "RECREATION_AREA": "Zona de recreo",
+  "NATURE": "Naturaleza",
+  "MUSEUM": "Museo",
+  "BIKE_SHARING": "Bicis compartidas",
+  "BUS_STOP": "Autobús",
+  "TAXI_STAND": "Taxi",
+  "TRAM_STOP": "Tranvía",
+  "METRO_STATION": "Metro",
+  "TRAIN_STATION": "Tren",
+  "AIRPORT": "Aeropuerto",
+  "PARKING_LOT": "Aparcamiento",
+  "CARPOOL_PARKING": "Coche compartido",
+  "FUEL_STATION": "Gasolinera",
+  "WIFI": "Wifi"
+ },
+ "envioTesla": {
+  "enlace": "{nombre}\n\nhttps://www.google.com/maps/search/?api=1&query={lat},{lon}",
+  "direccion": "{direccion}",
+  "coordenadas": "{lat},{lon}"
+ },
+ "limites": {
+  "llegada": {
+   "pct": 95,
+   "km": 450
+  }
+ },
+ "preciosReferencia": {
+  "nota": "€/kWh con IVA (supuesto), por potencia mínima en kW. Medias sin suscripción publicadas; Tesla, precio para propietarios.",
+  "fecha": "2026-12-15",
+  "fuentes": [
+   "Kargit vía forococheselectricos.com (11/12/2026)",
+   "Ladar vía coches-electricos.org (15/12/2026), Tesla",
+   "guiaenergia.online (tramo 51-220 kW de Iberdrola)"
+  ],
+  "general": [
+   [
+    0,
+    0.48
+   ],
+   [
+    150,
+    0.6
+   ]
+  ]
+ },
+ "formato": {
+  "decimalesCoste": 0,
+  "decimalesPrecio": 2
+ }
+}
