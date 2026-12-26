@@ -1,0 +1,26 @@
+name: Aplicar correccion.patch
+on:
+  push:
+    branches: [main]
+    paths: [correccion.patch]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  corregir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # El ZIP se retira para no reinstalar por error una version anterior
+      - run: |
+          git apply correccion.patch
+          rm -f correccion.patch recarga-en-ruta.zip
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -m "Aplica correccion.patch"
+          git push
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: if [ -f .github/workflows/publicar.yml ]; then gh workflow run publicar.yml; fi
