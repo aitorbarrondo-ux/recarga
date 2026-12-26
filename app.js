@@ -93,6 +93,13 @@
     });
     lista();
   }
+  // Si la app carga en segundo plano el mapa mide 0: se encuadra cuando tenga tamaño
+  var encuadre = null;
+  function encuadrar() {
+    mapa.invalidateSize({ animate: false });
+    var t = mapa.getSize();
+    if (encuadre && t.x > 60 && t.y > 60) { mapa.fitBounds(encuadre, { padding: [24, 24], animate: false }); encuadre = null; }
+  }
   function ir(s) { return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + s.lat + ',' + s.lon; }
   function cabecera(s) {
     return '<h3>' + esc(s.n || s.m || 'Cargador') + '</h3><p><span class="red ' + s.nivel + '">' + (s.nivel === 'preferida' ? '★ ' : '') + esc(s.red) + '</span> · ' +
@@ -285,7 +292,7 @@
   function mostrar() {
     capaRuta.clearLayers(); capaPlan.clearLayers();
     var linea = L.polyline(ruta.pts, { color: '#1c3fae', weight: 5, opacity: 0.8, interactive: false }).addTo(capaRuta);
-    mapa.fitBounds(linea.getBounds(), { padding: [24, 24] });
+    encuadre = linea.getBounds(); encuadrar();
     var tope = plan.ok ? null : maxLlegada();
     if (tope !== null) {
       $('resultado').innerHTML = '<p class="total">No puedes llegar con tanta batería</p><p>Pides llegar con ' + pct(socLlegada()) + '. Con estos ajustes, lo máximo es ' + pct(tope) + ', unos ' + num(aKm(tope)) +
@@ -407,6 +414,7 @@
     Object.keys(entorno).forEach(function (k) { if (entorno[k].error) delete entorno[k]; });
     mapa = L.map('mapa', { preferCanvas: true }).setView([40.2, -3.6], 5);
     L.tileLayer(C.servicios.mapa, { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Rutas FOSSGIS/OSRM · Cargadores DGT' }).addTo(mapa);
+    if (window.ResizeObserver) new ResizeObserver(encuadrar).observe($('mapa'));
     capaRuta = L.layerGroup().addTo(mapa); capaCarg = L.layerGroup().addTo(mapa); capaPlan = L.layerGroup().addTo(mapa);
     ajustes(); eventos(); pintar();
     var dias = (Date.now() - new Date(datos.fecha)) / 864e5;
