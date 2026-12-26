@@ -1,0 +1,37 @@
+name: Actualizar cargadores y publicar
+on:
+  schedule:
+    - cron: "37 10 * * *"   # una vez al día (UTC); la DGT refresca cada 24 h
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.web.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6   # precios acumulados por el otro proceso, si los hay
+        with:
+          path: estado
+          key: precios-lectura-${{ github.run_id }}
+          restore-keys: precios-
+      # Si la descarga o los controles fallan, no se publica nada y sigue en línea la versión anterior
+      - run: python3 scripts/actualizar_cargadores.py --salida datos/cargadores.json --precios estado/precios.json.gz
+      - run: |
+          mkdir _web
+          cp -r index.html app.css app.js planificador.js costes.js config.json sw.js manifest.webmanifest icono* vendor datos _web/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _web
+      - id: web
+        uses: actions/deploy-pages@v5
