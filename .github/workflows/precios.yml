@@ -1,0 +1,28 @@
+name: Precios de Reve
+on:
+  schedule:
+    - cron: "12 * * * *"    # cada hora: la API admite 5 consultas por hora
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: precios
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with:
+          path: estado
+          key: precios-${{ github.run_id }}
+          restore-keys: precios-
+      - run: python3 scripts/actualizar_precios.py estado/precios.json.gz
+        env:
+          REVE_API_KEY: ${{ secrets.REVE_API_KEY }}
+      - if: hashFiles('estado/precios.json.gz') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: estado
+          key: precios-${{ github.run_id }}
