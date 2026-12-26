@@ -45,6 +45,36 @@ def primero(el, nombre):
     return h[0] if h else None
 
 
+DIAS = ("lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo")
+
+
+def horario(t):
+    """'Martes (09:00 - 21:00) Lunes (09:00 - 21:00)...' (desordenado en origen) -> 'L-D 09:00-21:00'."""
+    dias, actual = {}, None
+    for dia, a, b in re.findall(r"([A-Za-zÁÉÍÓÚáéíóú]+)|\((\d\d:\d\d) - (\d\d:\d\d)\)", t):
+        if dia:
+            n = norm(dia)
+            if n not in DIAS:
+                return t
+            actual = DIAS.index(n)
+        elif actual is not None:
+            dias.setdefault(actual, []).append((a, b))
+    if not dias:
+        return t
+    tramos = {d: "24 h" if ("00:00", "23:59") in v else " y ".join(f"{a}-{b}" for a, b in sorted(v)) for d, v in dias.items()}
+    if len(tramos) == 7 and set(tramos.values()) == {"24 h"}:
+        return "24 h"
+    salida, d = [], 0
+    while d < 7:
+        fin = d
+        while fin < 6 and tramos.get(fin + 1) == tramos.get(d):
+            fin += 1
+        if d in tramos:
+            salida.append("LMXJVSD"[d] + ("-" + "LMXJVSD"[fin] if fin > d else "") + " " + tramos[d])
+        d = fin + 1
+    return ", ".join(salida)
+
+
 def leer_sitio(s):
     lat = lon = None
     direccion = {}
@@ -91,7 +121,7 @@ def leer_sitio(s):
         "o": valor(primero(s, "operator")),
         "d": direccion.get("dirección", ""),
         "m": direccion.get("municipio", ""),
-        "h": limpio(etiqueta.text) if etiqueta is not None else "",
+        "h": horario(limpio(etiqueta.text)) if etiqueta is not None else "",
         "lat": round(lat, 5), "lon": round(lon, 5),
         "p": [[n, dict(c)] for c, n in grupos.items()],
         **({"s": servicios} if servicios else {}),

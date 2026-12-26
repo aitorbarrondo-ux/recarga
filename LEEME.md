@@ -70,4 +70,4 @@ Cargadores: DGT / MITERD. Rutas: OSRM en FOSSGIS. Precios oficiales: Reve / Red 
 
 ## Pruebas
 
-`node --test tests/*.test.js` y `python3 tests/test_precios.py`
+`node --test tests/*.test.js`, `python3 tests/test_cargadores.py` y `python3 tests/test_precios.py`

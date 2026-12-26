@@ -343,6 +343,18 @@
    "notaReferencia": "media para dueños de Tesla"
   },
   {
+   "id": "iberdrolabp",
+   "nombre": "Iberdrola | bp pulse",
+   "patron": "charging together|bp pulse",
+   "nivel": "preferida",
+   "referencia": [
+    [
+     0,
+     0.6
+    ]
+   ]
+  },
+  {
    "id": "iberdrola",
    "nombre": "Iberdrola",
    "patron": "iberdrola",
@@ -485,6 +497,18 @@
    "nivel": "neutra"
   },
   {
+   "id": "electra",
+   "nombre": "Electra",
+   "patron": "electra",
+   "nivel": "neutra"
+  },
+  {
+   "id": "eranovum",
+   "nombre": "Eranovum",
+   "patron": "eranovum",
+   "nivel": "neutra"
+  },
+  {
    "id": "otras",
    "nombre": "Resto de redes",
    "patron": "",
@@ -605,7 +629,10 @@
   "PARKING_LOT": "Aparcamiento",
   "CARPOOL_PARKING": "Coche compartido",
   "FUEL_STATION": "Gasolinera",
-  "WIFI": "Wifi"
+  "WIFI": "Wifi",
+  "leisureActivities": "Ocio",
+  "petrolStation": "Gasolinera",
+  "bikeSharing": "Bicis compartidas"
  },
  "envioTesla": {
   "enlace": "{nombre}\n\nhttps://www.google.com/maps/search/?api=1&query={lat},{lon}",

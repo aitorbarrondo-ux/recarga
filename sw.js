@@ -1,5 +1,5 @@
 // Red primero y copia local si no hay cobertura. No guarda mapas ni respuestas de terceros.
-var CACHE = 'recarga-v3';
+var CACHE = 'recarga-v4';
 var BASE = ['./', 'index.html', 'app.css', 'app.js', 'planificador.js', 'costes.js', 'config.json', 'datos/cargadores.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'icono.svg', 'manifest.webmanifest'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(BASE); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
